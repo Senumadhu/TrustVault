@@ -1,0 +1,94 @@
+{% extends "vault/base.html" %}
+
+{% block title %}
+Share Document | TrustVault
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div style="text-align: center;">
+
+        <h1>Share Document</h1>
+
+        <p style="color: #64748b;">
+            Manage who can access your document.
+        </p>
+
+    </div>
+
+    <div class="alert">
+
+        <strong>Selected Document</strong>
+
+        <p>{{ document.title }}</p>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="card">
+
+            <h3>Access Permissions</h3>
+
+            <p>
+
+                <span class="badge badge-view">
+                    View Only
+                </span>
+
+            </p>
+
+            <p class="helptext">
+                Allows viewing through TrustVault.
+                Direct download requests are blocked.
+            </p>
+
+            <p>
+
+                <span class="badge badge-download">
+                    Download
+                </span>
+
+            </p>
+
+            <p class="helptext">
+                Allows both viewing and downloading
+                the document.
+            </p>
+
+        </div>
+
+        <button type="submit" class="btn btn-success" style="width: 100%;">
+
+            Grant Access
+
+        </button>
+
+    </form>
+
+    <p class="helptext" style="text-align: center;">
+
+        You can change permissions or revoke
+        future access from your dashboard.
+
+    </p>
+
+    <p style="text-align: center; margin-top: 25px;">
+
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

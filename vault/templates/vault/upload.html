@@ -1,0 +1,65 @@
+{% extends "vault/base.html" %}
+
+{% block title %}
+Upload Document | TrustVault
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div style="text-align: center;">
+
+        <h1>Upload Document</h1>
+
+        <p style="color: #64748b;">
+            Add a document to your private vault.
+        </p>
+
+    </div>
+
+    <div class="alert">
+
+        <strong>Private Document Storage</strong>
+
+        <p>
+            Only you and users you authorize
+            can access your uploaded documents.
+        </p>
+
+    </div>
+
+    <form method="post" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <p class="helptext">
+
+            Supported formats: PDF, PNG, JPG, JPEG.
+            Maximum file size: 10 MB.
+
+        </p>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+
+            Upload Securely
+
+        </button>
+
+    </form>
+
+    <p style="text-align: center; margin-top: 25px;">
+
+        <a href="{% url 'dashboard' %}" class="btn btn-secondary">
+
+            Back to Dashboard
+
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

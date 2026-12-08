@@ -1,0 +1,47 @@
+{% extends "vault/base.html" %}
+
+{% block title %}
+Register | TrustVault
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div style="text-align: center;">
+
+        <h1>Create Account</h1>
+
+        <p style="color: #64748b;">
+            Create your personal secure document vault.
+        </p>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+
+            Create Secure Account
+
+        </button>
+
+    </form>
+
+    <p style="text-align: center; margin-top: 25px;">
+
+        Already have an account?
+
+        <a href="{% url 'login' %}">
+            Login Here
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}

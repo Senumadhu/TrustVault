@@ -1,0 +1,317 @@
+{% extends "vault/base.html" %}
+
+{% block title %}
+Dashboard | TrustVault
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1>Welcome, {{ user.username }}</h1>
+
+    <p>
+        Manage, protect and securely share your documents.
+    </p>
+
+</div>
+
+<!-- Dashboard Statistics -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <h3>My Documents</h3>
+
+        <div class="number">
+            {{ documents|length }}
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>Shared With Me</h3>
+
+        <div class="number">
+            {{ shared_documents|length }}
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3>Access Control</h3>
+
+        <div class="number" style="color: #15803d;">
+            Enabled
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Quick Actions -->
+
+<div class="card">
+
+    <h2>Quick Actions</h2>
+
+    <div class="actions">
+
+        <a href="{% url 'upload_document' %}" class="btn btn-primary">
+
+            + Upload Document
+
+        </a>
+
+        <a href="{% url 'owner_audit' %}" class="btn btn-secondary">
+
+            View Audit Logs
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Owned Documents -->
+
+<div class="card">
+
+    <h2>My Documents</h2>
+
+    <p style="color: #64748b;">
+        Manage your uploaded documents and access permissions.
+    </p>
+
+    {% for document in documents %}
+
+    <div class="card">
+
+        <h3>{{ document.title }}</h3>
+
+        <p style="color: #64748b;">
+            Uploaded: {{ document.uploaded_at|date:"d M Y, h:i A" }}
+        </p>
+
+        <div class="actions">
+
+            <a href="{% url 'secure_document_access' document.id 'view' %}" class="btn btn-primary">
+
+                View
+
+            </a>
+
+            <a href="{% url 'secure_document_access' document.id 'download' %}" class="btn btn-secondary">
+
+                Download
+
+            </a>
+
+            <a href="{% url 'share_document' document.id %}" class="btn btn-success">
+
+                Share
+
+            </a>
+
+            <form method="post" action="{% url 'delete_document' document.id %}"
+                onsubmit="return confirm('Are you sure you want to permanently delete this document?');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn btn-danger">
+
+                    Delete
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <h4>Shared Users & Permissions</h4>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>User</th>
+                        <th>Permission</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for share in document.shares.all %}
+
+                    <tr>
+
+                        <td>
+                            {{ share.shared_with.username }}
+                        </td>
+
+                        <td>
+
+                            {% if share.permission == "download" %}
+
+                            <span class="badge badge-download">
+                                Download
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge badge-view">
+                                View Only
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <form method="post" action="{% url 'revoke_share' document.id share.id %}"
+                                onsubmit="return confirm('Revoke access for this user?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="btn btn-danger">
+
+                                    Revoke Access
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="3" class="empty-state">
+
+                            Not shared with anyone.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-state">
+
+        <h3>No Documents Yet</h3>
+
+        <p>Upload your first document to get started.</p>
+
+        <a href="{% url 'upload_document' %}" class="btn btn-primary">
+
+            Upload Document
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- Shared Documents -->
+
+<div class="card">
+
+    <h2>Shared With Me</h2>
+
+    <p style="color: #64748b;">
+        Documents securely shared with you by other users.
+    </p>
+
+    {% for share in shared_documents %}
+
+    <div class="card">
+
+        <h3>{{ share.document.title }}</h3>
+
+        <p>
+            Shared by: {{ share.document.owner.username }}
+        </p>
+
+        <p>
+
+            Permission:
+
+            {% if share.permission == "download" %}
+
+            <span class="badge badge-download">
+                Download
+            </span>
+
+            {% else %}
+
+            <span class="badge badge-view">
+                View Only
+            </span>
+
+            {% endif %}
+
+        </p>
+
+        <div class="actions">
+
+            <a href="{% url 'secure_document_access' share.document.id 'view' %}" class="btn btn-primary">
+
+                View Document
+
+            </a>
+
+            {% if share.permission == "download" %}
+
+            <a href="{% url 'secure_document_access' share.document.id 'download' %}" class="btn btn-secondary">
+
+                Download Document
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="empty-state">
+
+        <h3>No Shared Documents</h3>
+
+        <p>
+            Documents shared with you will appear here.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

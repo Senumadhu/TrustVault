@@ -1,0 +1,51 @@
+{% extends "vault/base.html" %}
+
+{% block title %}
+Login | TrustVault
+{% endblock %}
+
+{% block content %}
+
+<div class="form-card">
+
+    <div style="text-align: center;">
+
+        <h1>Welcome Back</h1>
+
+        <p style="color: #64748b;">
+            Sign in to your secure vault.
+        </p>
+
+    </div>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+
+            Secure Login
+
+        </button>
+
+    </form>
+
+    <p style="text-align: center; margin-top: 25px;">
+
+        Don't have an account?
+
+        <a href="{% url 'register' %}">
+            Create Account
+        </a>
+
+    </p>
+
+</div>
+
+{% endblock %}
