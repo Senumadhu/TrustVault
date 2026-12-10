@@ -473,7 +473,7 @@ Outcome:
 
 Local production-mode configuration checks passed with one expected HSTS warning.
 
-Live deployment verification remains pending.
+Live deployment verification was pending at this stage and was subsequently performed.
 
 ### Prompt 26 – Dependency Management
 
@@ -621,7 +621,7 @@ The following limitations remain:
 - The audit chain does not have an external trusted checkpoint.
 - Local testing does not guarantee production security.
 - PostgreSQL-specific concurrency behavior has not been validated.
-- Live deployment and HTTPS verification remain pending.
+- Live deployment and HTTPS verification have been completed.
 
 ## 9. Responsible AI Usage
 
@@ -642,3 +642,90 @@ The developer implemented the project locally, executed development and testing 
 This document transparently acknowledges AI-generated contributions, human implementation activities, testing evidence, and remaining limitations.
 
 Final deployment security and hiring challenge acceptance remain subject to live verification and evaluator review.
+
+---
+
+## Final Deployment and Production Verification
+
+**Date:** December 10, 2026
+
+### Prompt 28 - Production Deployment
+
+Objective:
+Deploy TrustVault on PythonAnywhere using secure production
+configuration.
+
+AI Assistance:
+- PythonAnywhere deployment guidance.
+- Virtual environment and dependency configuration.
+- Environment-based secret key management.
+- WSGI configuration.
+- Private media and static file configuration.
+- HTTPS and HSTS configuration.
+
+Outcome:
+TrustVault was successfully deployed at:
+https://madhuvault.pythonanywhere.com/login/
+
+### Prompt 29 - Production Access Control Testing
+
+Objective:
+Verify document permissions and unauthorized access prevention.
+
+AI Assistance:
+- Browser-based owner and recipient testing instructions.
+- View-only and download permission verification.
+- Immediate revocation testing.
+- Owner-only authorization testing using Django test client.
+- Direct media access testing.
+
+Outcome:
+The recorded G1, G2 and G4 functional tests passed.
+
+### Prompt 30 - Audit Integrity Verification
+
+Objective:
+Verify production audit hash chain integrity and database-level
+tamper protection.
+
+AI Assistance:
+- SHA-256 hash chain verification commands.
+- Audit UPDATE and DELETE protection tests.
+- Transaction rollback safeguards.
+- Document deletion and storage consistency verification.
+
+Outcome:
+- Audit UPDATE blocked.
+- Audit DELETE blocked.
+- Final audit events: 10.
+- Hash chain valid.
+- Orphan files: 0.
+- Missing files: 0.
+- Storage consistency verified.
+
+### Prompt 31 - Final Documentation and Submission Preparation
+
+Objective:
+Prepare the project repository and documentation for submission.
+
+AI Assistance:
+- README.md production verification update.
+- THREATS.md security evidence and residual risks.
+- PROMPTS.md AI assistance documentation.
+- Final repository verification guidance.
+
+### Human Contribution and Verification
+
+The developer used ChatGPT extensively for code generation,
+technical guidance, troubleshooting, deployment instructions
+and documentation preparation.
+
+The developer applied the changes, executed commands, performed
+browser tests, configured the hosting environment and reviewed
+the resulting application.
+
+The prompt entries are reconstructed summaries of AI-assisted
+development activities, not verbatim conversation transcripts.
+
+The recorded tests represent functional project verification.
+Independent security certification has not been performed.

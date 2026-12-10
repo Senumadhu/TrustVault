@@ -527,7 +527,7 @@ Filesystem permissions, encrypted storage, protected backups, and infrastructure
 | Owner audit isolation | Passed |
 | Private storage consistency | Passed |
 | Production configuration checks | One expected HSTS warning |
-| Live deployment verification | Pending |
+| Live deployment verification | Core functional tests passed |
 
 During the final local UI and security verification:
 
@@ -566,7 +566,7 @@ Final gate acceptance remains subject to the hiring team's evaluation and live d
 - [ ] Configure production domain.
 - [ ] Verify trusted reverse-proxy configuration, if applicable.
 - [ ] Verify live HTTPS.
-- [ ] Enable HSTS after successful HTTPS verification.
+- [x] Enable HSTS after successful HTTPS verification.
 - [ ] Verify persistent database and private storage.
 - [ ] Confirm private files cannot be accessed directly.
 - [ ] Repeat authorization and revocation tests on the live application.
@@ -598,3 +598,81 @@ The implemented controls have been manually verified in the local development en
 Security limitations are documented explicitly to avoid overstating the protection provided by the application.
 
 Final production security depends on correct hosting configuration, infrastructure protection, HTTPS verification, and successful live security testing.
+
+---
+
+## Final Production Security Verification
+
+**Verification Date:** December 10, 2026
+
+**Deployment:** https://madhuvault.pythonanywhere.com/login/
+
+### Hard Gate Verification Results
+
+| Gate | Security Requirement | Result |
+|---|---|---|
+| G1 | Unauthorized access prevention | PASS |
+| G2 | Immediate access revocation | PASS |
+| G4 | Owner-only operations | PASS |
+| G5 | Audit tamper protection | PASS |
+
+### Production Security Evidence
+
+- Unauthorized document viewing returned HTTP 403.
+- Unauthorized document downloading returned HTTP 403.
+- Revoked recipients could not access previously shared URLs.
+- Unauthorized share, revoke and delete requests returned HTTP 404.
+- Direct media access was blocked.
+- SQLite triggers blocked audit UPDATE and DELETE attempts.
+- All 10 final audit events were preserved.
+- SHA-256 audit hash chain verification passed.
+- Document deletion removed associated active shares.
+- No orphan files or missing files were detected.
+- HTTPS redirection and HSTS were enabled.
+- Django system check reported no issues.
+
+### Verification Scope
+
+Browser tests were performed using separate owner and recipient
+accounts. Owner-only POST authorization tests were performed
+using the Django test client against the production database.
+
+Audit tampering tests used database transactions to prevent
+permanent test modifications.
+
+### Residual Risks and Limitations
+
+1. View-only access cannot prevent screenshots or saving
+   content already delivered to a browser.
+
+2. Revocation cannot recover previously downloaded documents
+   or cancel every in-progress transfer.
+
+3. A privileged database administrator may bypass database
+   triggers or reconstruct the audit hash chain.
+
+4. External audit hash anchoring is not implemented.
+
+5. File validation does not replace antivirus or malware scanning.
+
+6. Multi-factor authentication and advanced rate limiting
+   are not implemented.
+
+7. SQLite has scalability limitations under heavy workloads.
+
+8. HSTS subdomain enforcement and preload remain intentionally
+   disabled.
+
+9. Independent penetration testing has not been performed.
+
+10. Production owner and admin audit history UI verification
+    after document deletion remains pending.
+
+### Final Security Conclusion
+
+TrustVault passed the recorded functional tests for its core
+access control, immediate revocation, owner authorization,
+audit tamper protection and storage consistency mechanisms.
+
+These results do not constitute independent security
+certification or a guarantee against every possible attack.

@@ -360,7 +360,7 @@ python manage.py check --deploy
 
 Local production-mode testing reported one expected HSTS warning.
 
-HSTS will be configured after successful live HTTPS verification.
+HSTS was enabled after successful live HTTPS verification with max-age=3600.
 
 ## 13. Known Limitations
 
@@ -372,7 +372,7 @@ HSTS will be configured after successful live HTTPS verification.
 - SQLite concurrency and scalability are limited compared with larger production database systems.
 - Storage failures or unexpected process termination may require orphan-file cleanup.
 - Advanced rate limiting and multi-factor authentication are not currently implemented.
-- Live deployment security verification remains pending.
+- Core live deployment security tests have passed.
 
 ## 14. Security Documentation
 
@@ -387,7 +387,7 @@ https://github.com/Senumadhu/TrustVault
 
 Live Application:
 
-Pending deployment. This section will be updated after successful deployment and verification.
+Successfully deployed at https://madhuvault.pythonanywhere.com/login/. See the final production verification section below.
 
 ## 16. Author
 
@@ -402,3 +402,65 @@ Developed for the Snovasys Fresher Hiring Challenge 2026.
 ---
 
 TrustVault focuses on secure document management, controlled access, accountability, and transparent security limitations.
+
+---
+
+## Live Deployment and Final Verification
+
+**Live Application:** https://madhuvault.pythonanywhere.com/login/
+
+**Hosting Platform:** PythonAnywhere
+
+**Deployment Status:** Successfully deployed
+
+**Verification Date:** December 10, 2026
+
+### Production Security Test Results
+
+| Test | Result |
+|---|---|
+| User registration and login | PASS |
+| Private document upload | PASS |
+| Unauthorized document access | PASS |
+| View-only permission | PASS |
+| Download permission | PASS |
+| Immediate access revocation (G2) | PASS |
+| Owner-only operations (G4) | PASS |
+| Direct media access protection (G1) | PASS |
+| Audit modification protection (G5) | PASS |
+| Audit deletion protection (G5) | PASS |
+| SHA-256 audit chain verification | PASS |
+| Document deletion and storage cleanup | PASS |
+| HTTPS and HSTS | PASS |
+
+### Final Production Database Results
+
+- Total audit events: 10
+- Document deletion events: 1
+- Active documents: 0
+- Active shares: 0
+- Orphan files: 0
+- Missing files: 0
+- Audit hash chain: Valid
+- Storage consistency: Verified
+
+### Security Verification Scope
+
+Browser-based tests were performed using separate owner and
+recipient accounts. Owner-only POST authorization was tested
+using the Django test client against the production database.
+
+Database-level audit UPDATE and DELETE attempts were blocked
+by SQLite protection triggers.
+
+These results represent project-level functional security
+testing, not independent security certification.
+
+### Deployment Limitations
+
+- SQLite is used for the current deployment.
+- View-only access cannot prevent screenshots or saving rendered content.
+- Revocation cannot recover previously downloaded files.
+- Audit integrity does not use external hash anchoring.
+- PythonAnywhere free hosting requires periodic renewal.
+- HSTS subdomain enforcement and preload are intentionally disabled.
